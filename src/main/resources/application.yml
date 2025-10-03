@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:p6spy:h2:file:~/demo;AUTO_SERVER=TRUE
+    driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  graphql:
+    graphiql:
+      enabled: true
+
+server:
+  port: 8088

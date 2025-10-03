@@ -1,0 +1,40 @@
+type Query {
+}
+
+type Pageable {
+    sort : String
+    pageNumber: Int
+    pageSize: Int
+}
+
+input criterion {
+    field: String
+    operations: [Operator]
+    value: String
+}
+
+enum Operator {
+    EQUAL
+    NOT_EQUAL
+    CONTAINS
+    STARTS_WITH
+    ENDS_WITH
+    MATCHES
+    AND
+    OR
+    NOT
+    GREATER_THAN
+    GREATER_THAN_OR_EQUAL
+    LESS_THAN
+    LESS_THAN_OR_EQUAL
+    CASE_IGNORE
+    IS_NULL
+    IS_NOT_NULL
+}
+
+input Filter {
+    size: Int = 20
+    page: Int = 0
+    orders: [String]
+    criteria: [criterion]
+}

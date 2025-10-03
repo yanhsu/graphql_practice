@@ -1,0 +1,63 @@
+extend type Query {
+    wizards(filter: Filter): PaginatedWizard
+}
+
+type PaginatedWizard{
+    content : [Wizard]
+    total: Int
+    pageable: Pageable
+}
+
+directive @mask(strategy: MaskType! = FULL) on FIELD_DEFINITION
+
+enum MaskType {
+  PARTIAL
+  FULL
+  LAST4
+}
+
+type Wizard {
+  wizardLabel: String
+  wizardName: String
+  status: String
+  createdAt: String
+  updatedAt: String
+  vaultNumber: String @mask(strategy: FULL)
+  bloodStatus: String
+  profile: WizardProfile
+  affiliations: [WizardHouseAffiliation]
+  spells: [WizardSpell]
+  quests: [WizardQuest]
+}
+
+type WizardProfile {
+  wandCore: String
+  pet: String
+  specialty: String
+  updatedAt: String
+}
+
+type WizardHouseAffiliation {
+  houseName: String
+  region: String
+  startDate: String
+  endDate: String
+  updatedAt: String
+}
+
+type WizardSpell {
+  spellName: String
+  level: Int
+  learnedAt: String
+  updatedAt: String
+}
+
+type WizardQuest {
+  wizardLabel: String
+  title: String
+  status: String
+  reward: Int
+  startDate: String
+  endDate: String
+  updatedAt: String
+}
